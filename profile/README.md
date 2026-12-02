@@ -46,20 +46,22 @@ LayaAir's own build to its mini-game target (Box2D as WebAssembly, sound), throu
 Measured on Android against the system WebView, three real games, one session,
 interleaved and temperature-gated:
 
-- **Memory: 45–56% lower.** WebView is counted fairly, including its separate
+- **Memory: 27–50% lower.** WebView is counted fairly, including its separate
   renderer process.
-- **CPU: 2.4–2.9× lower**, and 3.5–4.7× fewer CPU cycles counted core cluster by core cluster.
+- **CPU: 2.4–2.9× lower**, and 3.7–4.2× fewer CPU cycles counted core cluster by core cluster.
 - **Frame rate: a tie.** 60 fps median on both sides. Both run V8, so we do not
   claim faster JavaScript and never will.
-- **Startup: first frame clearly faster on all three games, game-ready on one.**
-  The other two readings are not quoted — one is inside the harness's noise floor, the
-  other is a measurement the harness has never resolved — and the benchmark says so out
-  loud rather than rounding them up.
+- **Startup: first frame clearly faster on two games, game-ready faster on two — and
+  slower on the third.** On the Phaser game Migo reached game-ready 27% later than WebView
+  this session, and its first frame is inside the noise floor. The benchmark says so, with the
+  ranges, rather than leaving it out.
 
-These are the 2026-11-19 figures. The ones published before them (47–58% less memory)
-were measured with a hardware layer our own WebView test app put on the WebView, which an
-ordinary app does not have; it cost the WebView about 24 MB per game. The benchmark
-records the finding and the re-measurement ([RESULTS §9.4](https://github.com/minigame-labs/migo-bench/blob/main/RESULTS.en.md)).
+These are the v0.9.20 figures (2026-12-01/02, Huawei Mate 30). On the Phaser game the memory
+lead is smaller than the 45% published for v0.9.19, and that is the engine being right: v0.9.19
+never allocated the depth/stencil buffers Phaser's render targets ask for (a GLES 3 driver
+refused the format and the buffers had no storage); v0.9.20 allocates them, as WebView does,
+about 60 MB of GPU memory. The benchmark records the bisection and the re-measurement
+([RESULTS §9.5](https://github.com/minigame-labs/migo-bench/blob/main/RESULTS.en.md)).
 
 Every figure above is Android. Performance on OpenHarmony NEXT is a separate
 question with a separate answer, and it is written down rather than implied.

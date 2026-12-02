@@ -39,16 +39,17 @@ three.js 自带的第一人称示例游戏（games_fps：glTF 关卡、八叉树
 
 Android 上对比系统 WebView，三款真实游戏，同一场次，交错测量、逐格温控：
 
-- **内存：少 45–56%。** WebView 按公平口径计算，含它独立的渲染进程。
-- **CPU：低 2.4–2.9×**，按核簇逐个计数的 CPU 周期少 3.5–4.7×。
+- **内存：少 27–50%。** WebView 按公平口径计算，含它独立的渲染进程。
+- **CPU：低 2.4–2.9×**，按核簇逐个计数的 CPU 周期少 3.7–4.2×。
 - **帧率：打平。** 两侧中位数都是 60 fps。两边都跑 V8，所以我们不声称 JavaScript 更快，
   以后也不会。
-- **启动：三款游戏首帧都明显更快，一款可玩明显更快。** 另外两项不引用——一项落在装置的噪声本底之内，
-  另一项是这套装置历来读不出差异的量——benchmark 把这句话明写出来，而不是把它们四舍五入掉。
+- **启动：两款游戏首帧明显更快，两款可玩更快——第三款更慢。** 在那款 Phaser 游戏上，本场次 Migo
+  到可玩比 WebView 晚 27%，首帧差在噪声本底之内。benchmark 连同区间把这写出来，而不是略过。
 
-以上是 2026-11-19 的数字。此前公布的数字（内存少 47–58%）是在我们自己的 WebView 测试 App 给 WebView
-加了一层硬件图层的情况下测的，普通 App 里没有这一层，它让 WebView 每款游戏多算约 24 MB。
-benchmark 记录了这个发现和重测（[RESULTS §9.4](https://github.com/minigame-labs/migo-bench/blob/main/RESULTS.md)）。
+以上是 v0.9.20 的数字（2026-12-01/02，华为 Mate 30）。Phaser 那款的内存优势比 v0.9.19 公布的 45% 小，
+这是引擎做对了：v0.9.19 根本没分配 Phaser 渲染目标要的深度/模板缓冲（GLES 3 驱动拒绝那个格式，缓冲没有存储）；
+v0.9.20 按 WebView 的做法分配了它们，约 60 MB GPU 内存。benchmark 记录了二分定位与重测
+（[RESULTS §9.5](https://github.com/minigame-labs/migo-bench/blob/main/RESULTS.md)）。
 
 以上每一个数字都是 Android。OpenHarmony NEXT 上的性能是另一个问题、另一个答案，
 它被写下来了，而不是靠暗示。

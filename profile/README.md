@@ -16,16 +16,17 @@ engine, and content that needs those is not what it is for.
 | **[migo-runtime](https://github.com/minigame-labs/migo-runtime)** | The runtime's releases. Rust core, V8, Skia. SDK packages for Android · iOS · macOS · Linux · Windows · OpenHarmony, x86_64 and arm64, built in CI and published with checksums and SBOMs. |
 | **[migo-bench](https://github.com/minigame-labs/migo-bench)** | Migo vs the system WebView, same game, same device, same session. Raw rows and the method are in the repo. |
 | **[migo-examples](https://github.com/minigame-labs/migo-examples)** | Host integration examples. |
-| **[migo-web-adapter](https://github.com/minigame-labs/migo-web-adapter)** | A browser-style BOM/DOM surface for engines that assume one. Pixi, Phaser, three.js, Babylon.js, PlayCanvas and Egret run on it unmodified, and so do a Godot 4 web export -- WebAssembly, WebGL 2 and AudioWorklet -- and a Defold 1.14 HTML5 bundle. Cocos Creator's web build is not verified yet, so it is not claimed. |
-| **[migo-wx-adapter](https://github.com/minigame-labs/migo-wx-adapter)** | Publishes a mini-game-shaped global, aliased onto the runtime's own capabilities. Cocos Creator's and LayaAir's mini-game builds run on it. |
+| **[migo-web-adapter](https://github.com/minigame-labs/migo-web-adapter)** | A browser-style BOM/DOM surface for engines that assume one. Pixi, Phaser, three.js, Babylon.js, PlayCanvas and Egret run on it unmodified, and so do a Godot 4 web export -- WebAssembly, WebGL 2 and AudioWorklet -- a Defold 1.14 HTML5 bundle, and web builds from Unity (Tuanjie), Bevy, SDL2 and raylib. Cocos Creator's web build is not verified yet, so it is not claimed. |
+| **[migo-wx-adapter](https://github.com/minigame-labs/migo-wx-adapter)** | Publishes a mini-game-shaped global, aliased onto the runtime's own capabilities. Cocos Creator's, LayaAir's and Unity's (Tuanjie) mini-game builds run on it. |
 
 The engine installs exactly one capability surface, `migo.*`, and carries no adapter
 code. Everything else content expects is a separate, composable package — take zero,
 one, or both.
 
 `migo.*` follows the mini-game platform's API: every API its documentation lists has an
-answer on Android, iOS and macOS, and Linux and Windows lack only a few hardware APIs
-(OpenHarmony covers far fewer for now). Each API on each platform, and whether the
+answer on Android, iOS and macOS, and Linux and Windows lack only a few hardware APIs.
+OpenHarmony answers nearly all of them too, but has been tested on the emulator only:
+Bluetooth and the camera are among what is not verified there yet. Each API on each platform, and whether the
 conformance suite verified it there, is in
 [API platform support](https://minigame-labs.com/docs/en/capabilities/api-support/).
 
